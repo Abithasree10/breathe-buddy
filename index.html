@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Breathe Buddy</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- DREAMY CLOUD BACKGROUND -->
+    <div class="sky">
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+        <div class="cloud cloud-four"></div>
+
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <div class="sparkle sparkle-three">✦</div>
+        <div class="sparkle sparkle-four">✧</div>
+        <div class="sparkle sparkle-five">✦</div>
+    </div>
+
+
+    <main class="app-shell">
+
+        <!-- INTRO SCREEN -->
+        <section id="introScreen"
+        class="screen intro-screen active">
+
+            <div class="intro-mascot-wrap">
+                <img
+                class="mascot intro-mascot"
+                src="{{ url_for('static', filename='mascot.png') }}"
+                alt="Abitha">
+            </div>
+
+            <div id="introBubble"
+            class="speech-card hidden">
+
+                <p>Are you tired of doomscrolling?</p>
+
+                <p>Your feed can wait. Your peace can't.☁️</p>
+
+                <button id="meetButton"
+                class="primary-button">
+                    Okay, let's meet! ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAME SCREEN -->
+        <section id="nameScreen" class="screen">
+
+            <div class="small-mascot-wrap">
+                <img
+                class="mascot small-mascot"
+                src="{{ url_for('static', filename='mascot.png') }}"
+                alt="Abitha">
+            </div>
+
+            <div class="speech-card name-card">
+
+                <p class="eyebrow">A tiny introduction</p>
+
+                <h1>What's your name?🐒</h1>
+
+                <p class="soft-copy">
+                    I'd love to know who's spending
+                    this little moment with me. 
+                </p>
+
+                <form id="nameForm">
+
+                    <input
+                    id="visitorName"
+                    type="text"
+                    maxlength="24"
+                    placeholder="Your name..."
+                    autocomplete="off"
+                    required>
+
+                    <button class="primary-button"
+                    type="submit">
+                        Let's go ♡
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- WELCOME SCREEN -->
+        <section id="welcomeScreen" class="screen">
+
+            <div class="small-mascot-wrap welcome-mascot-wrap">
+
+                <img
+                class="mascot welcome-mascot"
+                src="{{ url_for('static', filename='mascot.png') }}"
+                alt="Abitha">
+
+            </div>
+
+            <div class="speech-card welcome-card">
+
+                <p class="hello-line">
+                    Heyoo! I'm Abitha! 
+                </p>
+
+                <h1 id="personalGreeting">
+                    It's so nice to meet you! 
+                </h1>
+
+                <p class="soft-copy">
+                    Let's leave the noise outside
+                    for a little while and make
+                    some room to breathe.
+                </p>
+
+                <button id="beginButton"
+                class="primary-button">
+                    Spend a moment with me ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEDITATION SCREEN -->
+        <section id="meditationScreen"
+        class="screen meditation-screen">
+
+            <div class="meditation-heading">
+
+                <p class="eyebrow">Your little pause</p>
+
+                <h1>Let's breathe together.</h1>
+
+                <p class="soft-copy">
+                    Get comfortable. Relax your shoulders.
+                 
+                
+                </p>
+
+            </div>
+
+
+            <!-- ABITHA BREATHING ANIMATION -->
+            <div class="breathing-stage">
+
+                <div class="breathing-mascot-wrap">
+
+                    <img
+                    id="breathingMascot"
+                    class="mascot breathing-mascot"
+                    src="{{ url_for('static', filename='mascot.png') }}"
+                    alt="Abitha breathing with you">
+
+                </div>
+
+                <p id="breathInstruction"
+                class="breath-instruction">
+                    Ready?
+                </p>
+
+                <p id="breathHint"
+                class="breath-hint">
+                    Mind you, I'm watching..
+                </p>
+
+            </div>
+
+
+            <!-- SESSION CONTROLS -->
+            <div class="session-controls">
+
+                <label for="durationSelect">
+                    How long would you like?
+                </label>
+
+                <select id="durationSelect">
+
+                    <option value="1">1 minute</option>
+                    <option value="3" selected>3 minutes</option>
+                    <option value="5">5 minutes</option>
+                    <option value="10">10 minutes</option>
+                    <option value="15">15 minutes</option>
+
+                </select>
+
+                <div id="timer" class="timer">
+                    03:00
+                </div>
+
+                <div class="button-row">
+
+                    <button id="startButton"
+                    class="primary-button">
+                        Start breathing ♡
+                    </button>
+
+                    <button id="pauseButton"
+                    class="secondary-button"
+                    disabled>
+                        Pause
+                    </button>
+
+                </div>
+
+                <button id="finishButton"
+                class="text-button">
+                    End session
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINISH SCREEN -->
+        <section id="finishScreen" class="screen">
+
+            <div class="small-mascot-wrap finish-mascot-wrap">
+
+                <img
+                class="mascot finish-mascot"
+                src="{{ url_for('static', filename='mascot.png') }}"
+                alt="Abitha">
+
+            </div>
+
+            <div class="speech-card finish-card">
+
+                <p class="eyebrow">
+                    A little moment just for you
+                </p>
+
+                <h1>That was beautiful. </h1>
+
+                <p id="finishMessage" class="soft-copy">
+                    Feeling overwhelmed? Come find me.
+                    I'll be right here. ♡
+                </p>
+
+                <button id="againButton"
+                class="primary-button">
+                    One more breath? ☁️
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
